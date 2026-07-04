@@ -1,0 +1,60 @@
+[project]
+name = "playola"
+version = "0.1.0"
+description = "point playola at an article that lists albums, get back an importable playlist file"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Steve Ulrich", email = "sulrich@botwerks.org" },
+]
+keywords = ["apple-music", "playlist", "m3u", "itunes", "claude", "music"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "anthropic>=0.116",
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/sulrich/playola"
+Repository = "https://github.com/sulrich/playola"
+Issues = "https://github.com/sulrich/playola/issues"
+
+[project.scripts]
+playola = "playola.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["playola"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "playola",
+    "tests",
+    "README.md",
+    "LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
