@@ -26,6 +26,25 @@ LOOKUP_URL = "https://itunes.apple.com/lookup"
 MATCH_THRESHOLD = 0.62
 
 
+#: the catalog song id rides in the trackViewUrl as an `i=<digits>` query param,
+#: e.g. https://music.apple.com/us/album/name/1440913659?i=1440913722
+_CATALOG_ID_RE = re.compile(r"[?&]i=(\d+)")
+
+
+def catalog_id_from_url(url: str | None) -> str | None:
+    """extract the apple music catalog song id embedded in a track's store URL.
+
+    this is the same numeric id the playlist API wants in
+    ``relationships.tracks.data`` (with ``type: songs``), so a playlist built by
+    playola already carries everything push needs - no re-resolution required.
+    returns None when the URL is absent or carries no `i=` param.
+    """
+    if not url:
+        return None
+    m = _CATALOG_ID_RE.search(url)
+    return m.group(1) if m else None
+
+
 def _normalize(s: str) -> str:
     """lowercase, drop punctuation, collapse whitespace - for fuzzy comparison."""
     s = s.lower()
