@@ -134,4 +134,3 @@ uv run pytest                                             # run the tests
 the tests cover the pure logic (CSV/M3U rendering, album match scoring, track
 ordering, HTML-to-text, response parsing). the network calls (claude, itunes) are
 exercised by running the tool.
-</content>
